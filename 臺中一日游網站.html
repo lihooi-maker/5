@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏞️ 台灣故事地圖：探索一日遊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 基礎和全域樣式 --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #34495e; /* 深灰色文字 */
+            background-color: #ecf0f1; /* 柔和的淺灰色背景 */
+            overflow-x: hidden;
+        }
+
+        /* 內容容器，確保填滿整個視窗 */
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- 網站標題區 (Header) --- */
+        header {
+            background-color: #34495e; /* 深藍灰色背景 */
+            color: #ecf0f1; /* 淺色文字 */
+            padding: 40px 20px 25px; /* 增加頂部填充 */
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 較明顯的陰影 */
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #2ecc71; /* 醒目的綠色強調色 */
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header h1 .icon {
+            font-size: 1em;
+            color: #f1c40f; /* 金色地圖圖示 */
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #bdc3c7; /* 淺灰描述文字 */
+            font-weight: 300;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- 故事地圖主要內容區 (Main Content) --- */
+        .storymap-main {
+            flex-grow: 1;
+            padding: 30px; /* 增加內容間距 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            background-color: #ecf0f1; /* 柔和背景 */
+        }
+
+        /* 嵌入地圖的容器樣式 */
+        .storymap-container {
+            width: 100%;
+            max-width: 1500px; /* 稍微再增加最大寬度 */
+            /* 高度計算：總視窗高度 - 標題區塊高度 - 上下 padding */
+            height: calc(100vh - 220px); 
+            min-height: 650px;
+            background-color: #ffffff;
+            border-radius: 18px; /* 更大的圓角 */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2); /* 更有層次的陰影 */
+            overflow: hidden;
+            border: 1px solid #e0e6ea; 
+            transition: transform 0.3s ease;
+        }
+        
+        /* 確保 iframe 填滿其父容器 */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* --- 響應式設計 (Responsive Design) --- */
+        @media (max-width: 1024px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            .storymap-container {
+                height: calc(100vh - 200px);
+                min-height: 550px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+                flex-direction: column;
+                gap: 5px;
+            }
+            header h1 .icon {
+                font-size: 1.2em;
+            }
+            header p {
+                font-size: 0.9em;
+            }
+            .storymap-main {
+                padding: 15px;
+            }
+            .storymap-container {
+                height: calc(100vh - 160px);
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><span class="icon">📍</span> 台灣一日遊地圖故事 <span class="icon">🇹🇼</span></h1>
+            <p>透過時間與地理的結合，以嶄新的方式探索這趟精彩的旅程。</p>
+        </header>
+
+        <main class="storymap-main">
+            <div class="storymap-container">
+                <iframe
+                    src="https://uploads.knightlab.com/storymapjs/fbc942ea2eb2a119113dc3eb356efed4/tai-wan-yi-ri-you/index.html"
+                    frameborder="0"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
